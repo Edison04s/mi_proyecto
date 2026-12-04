@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dragon Ball Universe</title>
+    <title>Bakugo | Explosion Hero</title>
 
     <style>
         * {
@@ -18,211 +19,338 @@
             font-family: Arial, sans-serif;
             background: #101014;
             color: white;
+            overflow-x: hidden;
         }
 
         /* MENU */
+
         header {
-            background: #17171d;
-            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 22px 8%;
+            background: #151519;
+            border-bottom: 2px solid #ff4b00;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 2px solid #ff8c00;
         }
 
         .logo {
-            color: #ff9800;
             font-size: 25px;
-            font-weight: bold;
+            font-weight: 900;
+            color: #ff4b00;
+            letter-spacing: 2px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
             margin-left: 25px;
-            transition: 0.3s;
+            font-weight: bold;
+            transition: .3s;
         }
 
         nav a:hover {
-            color: #ff9800;
+            color: #ff4b00;
         }
 
         /* PORTADA */
+
         .hero {
-            min-height: 600px;
+            min-height: 620px;
             display: flex;
             align-items: center;
             padding: 70px 10%;
+            position: relative;
+            overflow: hidden;
             background:
-                linear-gradient(90deg, #101014 15%, #101014cc 55%, transparent),
-                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa3_Ay2EsWKjoBtz7scQVjE9xhwT-I3ixaafy-0FKhyQ&s=10")
-                center/cover;
+                radial-gradient(circle at 80% 50%,
+                #9b250d 0%, #42130d 25%,
+                #101014 65%);
+        }
+
+        .hero::before {
+            content: "爆";
+            position: absolute;
+            right: 5%;
+            top: 5%;
+            font-size: 450px;
+            font-weight: bold;
+            color: #ff4b00;
+            opacity: .08;
+            animation: pulse 3s infinite;
         }
 
         .hero-content {
-            max-width: 600px;
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h3 {
+            color: #ff6a00;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
         }
 
         .hero h1 {
-            font-size: 65px;
-            color: #ff9800;
-            margin-bottom: 20px;
+            font-size: clamp(55px, 9vw, 100px);
+            line-height: .95;
+            font-weight: 1000;
             text-transform: uppercase;
+            text-shadow: 4px 4px #9b2600;
+        }
+
+        .hero h1 span {
+            color: #ff4b00;
         }
 
         .hero p {
+            margin: 25px 0;
+            color: #ccc;
             font-size: 18px;
             line-height: 1.7;
-            color: #ddd;
-            margin-bottom: 30px;
         }
 
         .btn {
             display: inline-block;
-            background: #ff8c00;
-            color: #111;
-            padding: 15px 30px;
+            padding: 16px 30px;
+            background: #ff4b00;
+            color: white;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 6px;
-            transition: 0.3s;
+            border-radius: 5px;
+            transition: .3s;
+            box-shadow: 0 0 20px #ff4b0066;
         }
 
         .btn:hover {
-            background: #ffbd39;
-            transform: scale(1.05);
+            background: #ff7900;
+            transform: scale(1.08);
+        }
+
+        /* IMAGEN DEL PERSONAJE */
+
+        .character {
+            position: absolute;
+            right: 8%;
+            bottom: 0;
+            width: 370px;
+            max-height: 90%;
+            object-fit: contain;
+            object-position: bottom;
+            filter: drop-shadow(0 0 25px #ff4b00);
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: .06; }
+            50% { transform: scale(1.1); opacity: .15; }
         }
 
         /* SECCIONES */
+
         section {
-            padding: 80px 10%;
+            padding: 85px 10%;
         }
 
-        .section-title {
+        .title {
+            font-size: 40px;
             text-align: center;
-            font-size: 38px;
-            color: #ff9800;
             margin-bottom: 45px;
+            text-transform: uppercase;
         }
 
-        /* PERSONAJES */
-        .characters {
+        .title span {
+            color: #ff4b00;
+        }
+
+        /* PERFIL */
+
+        .profile {
+            background: #19191f;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-text h2 {
+            font-size: 35px;
+            color: #ff4b00;
+            margin-bottom: 20px;
+        }
+
+        .profile-text p {
+            color: #ccc;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .profile-box {
+            background: #24242c;
+            padding: 30px;
+            border-left: 5px solid #ff4b00;
+            border-radius: 8px;
+        }
+
+        .profile-box p {
+            margin: 15px 0;
+            color: #ddd;
+        }
+
+        .profile-box strong {
+            color: #ff6a00;
+        }
+
+        /* PODERES */
+
+        .powers {
+            background: #101014;
+        }
+
+        .power-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
         }
 
-        .card {
-            background: #1d1d25;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #333;
-            transition: 0.3s;
+        .power-card {
+            padding: 35px 25px;
+            background: #1c1c23;
+            border: 1px solid #373737;
+            border-radius: 10px;
+            text-align: center;
+            transition: .3s;
         }
 
-        .card:hover {
+        .power-card:hover {
             transform: translateY(-10px);
-            border-color: #ff9800;
-            box-shadow: 0 5px 25px #ff980055;
+            border-color: #ff4b00;
+            box-shadow: 0 0 25px #ff4b0033;
         }
 
-        .card-image {
-            height: 190px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 75px;
-            background: linear-gradient(135deg, #ff9800, #8a2100);
+        .power-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
         }
 
-        .card:nth-child(2) .card-image {
-            background: linear-gradient(135deg, #1749a5, #111);
+        .power-card h3 {
+            color: #ff4b00;
+            margin-bottom: 15px;
+            font-size: 22px;
         }
 
-        .card:nth-child(3) .card-image {
-            background: linear-gradient(135deg, #7025a5, #111);
-        }
-
-        .card:nth-child(4) .card-image {
-            background: linear-gradient(135deg, #168e48, #111);
-        }
-
-        .card-info {
-            padding: 22px;
-        }
-
-        .card-info h3 {
-            color: #ff9800;
-            font-size: 23px;
-            margin-bottom: 12px;
-        }
-
-        .card-info p {
+        .power-card p {
             color: #bbb;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* TRANSFORMACIONES */
-        .transformations {
-            background: #191920;
+        /* ESTADISTICAS */
+
+        .stats {
+            background: linear-gradient(120deg, #651b0c, #191919);
+            text-align: center;
         }
 
-        .transform-box {
+        .stat-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
 
-        .transformation {
-            background: #252530;
-            padding: 30px;
+        .stat h2 {
+            font-size: 45px;
+            color: #ff6a00;
+        }
+
+        .stat p {
+            color: #ddd;
+            margin-top: 10px;
+        }
+
+        /* FRASE */
+
+        .quote {
             text-align: center;
-            border-radius: 10px;
-            border-bottom: 4px solid #ff9800;
+            background: #19191f;
         }
 
-        .transformation h3 {
-            color: #ff9800;
-            margin-bottom: 15px;
+        .quote h2 {
+            color: #ff4b00;
+            font-size: 35px;
+            margin-bottom: 20px;
         }
 
-        .transformation p {
-            color: #ccc;
-            line-height: 1.5;
+        .quote p {
+            font-size: 23px;
+            font-style: italic;
+            color: #ddd;
         }
 
         /* FOOTER */
+
         footer {
             background: #09090c;
-            text-align: center;
             padding: 30px;
+            text-align: center;
             color: #888;
         }
 
         footer span {
-            color: #ff9800;
+            color: #ff4b00;
         }
 
-        @media(max-width: 650px) {
+        /* CELULARES */
+
+        @media(max-width: 800px) {
+
             header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 20px;
             }
 
             nav a {
-                margin: 0 7px;
+                margin: 0 8px;
                 font-size: 13px;
             }
 
-            .hero h1 {
-                font-size: 42px;
+            .hero {
+                min-height: 650px;
+                align-items: flex-start;
+                padding-top: 65px;
             }
 
-            .hero {
-                min-height: 480px;
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .character {
+                width: 230px;
+                right: 0;
+                opacity: .55;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 65px 7%;
             }
         }
     </style>
@@ -230,137 +358,212 @@
 
 <body>
 
+    <!-- MENU -->
+
     <header>
-        <div class="logo">🐉 DRAGON BALL</div>
+
+        <div class="logo">🔥 BAKUGO</div>
 
         <nav>
             <a href="#inicio">Inicio</a>
-            <a href="#personajes">Personajes</a>
-            <a href="#transformaciones">Poderes</a>
+            <a href="#perfil">Perfil</a>
+            <a href="#poderes">Poderes</a>
+            <a href="#estadisticas">Stats</a>
         </nav>
+
     </header>
+
+    <!-- PORTADA -->
 
     <main>
 
         <section class="hero" id="inicio">
+
             <div class="hero-content">
 
-                <h1>Dragon Ball Universe</h1>
+                <h3>MY HERO ACADEMIA</h3>
+
+                <h1>
+                    KATSUKI
+                    <span>BAKUGO</span>
+                </h1>
 
                 <p>
-                    ¡Bienvenido al universo de Dragon Ball!
-                    Descubre a los guerreros más poderosos,
-                    sus increíbles transformaciones y las
-                    batallas que marcaron la historia.
+                    ¡El héroe de las explosiones!
+                    Con un carácter explosivo, una voluntad
+                    inquebrantable y un poder impresionante,
+                    su objetivo es convertirse en el héroe número uno.
                 </p>
 
-                <a href="#personajes" class="btn">
-                    EXPLORAR UNIVERSO
+                <a href="#poderes" class="btn">
+                    DESCUBRIR SUS PODERES
                 </a>
 
             </div>
+
+            <!-- Guarda una imagen de Bakugo como bakugo.png
+                 en la misma carpeta que index.html -->
+
+            <img
+                src="bakugo.png"
+                alt="Katsuki Bakugo"
+                class="character"
+                onerror="this.style.display='none'"
+            >
+
         </section>
 
-        <section id="personajes">
+        <!-- PERFIL -->
 
-            <h2 class="section-title">GUERREROS Z</h2>
+        <section class="profile" id="perfil">
 
-            <div class="characters">
+            <h2 class="title">PERFIL DEL <span>HÉROE</span></h2>
 
-                <div class="card">
-                    <div class="card-image">🔥</div>
-                    <div class="card-info">
-                        <h3>Goku</h3>
-                        <p>
-                            El legendario guerrero Saiyajin.
-                            Siempre busca superar sus límites
-                            y proteger a sus amigos.
-                        </p>
-                    </div>
+            <div class="profile-content">
+
+                <div class="profile-text">
+
+                    <h2>Katsuki Bakugo</h2>
+
+                    <p>
+                        Bakugo es uno de los estudiantes más
+                        talentosos de la Academia U.A.
+                        Es competitivo, determinado y posee
+                        una increíble capacidad de combate.
+
+                        Aunque su personalidad es explosiva,
+                        tiene una enorme ambición y no se rinde
+                        ante ningún desafío.
+                    </p>
+
                 </div>
 
-                <div class="card">
-                    <div class="card-image">⚡</div>
-                    <div class="card-info">
-                        <h3>Vegeta</h3>
-                        <p>
-                            El príncipe de los Saiyajin.
-                            Orgulloso, poderoso y decidido
-                            a convertirse en el más fuerte.
-                        </p>
-                    </div>
-                </div>
+                <div class="profile-box">
 
-                <div class="card">
-                    <div class="card-image">💜</div>
-                    <div class="card-info">
-                        <h3>Gohan</h3>
-                        <p>
-                            El hijo de Goku. Posee un
-                            potencial extraordinario
-                            y un poder impresionante.
-                        </p>
-                    </div>
-                </div>
+                    <p><strong>Nombre:</strong> Katsuki Bakugo</p>
 
-                <div class="card">
-                    <div class="card-image">💚</div>
-                    <div class="card-info">
-                        <h3>Piccolo</h3>
-                        <p>
-                            Un guerrero Namekiano,
-                            inteligente y estratégico,
-                            gran aliado de los Guerreros Z.
-                        </p>
-                    </div>
+                    <p><strong>Alias:</strong> Dynamight</p>
+
+                    <p><strong>Academia:</strong> U.A.</p>
+
+                    <p><strong>Don:</strong> Explosión</p>
+
+                    <p><strong>Especialidad:</strong> Combate</p>
+
+                    <p><strong>Objetivo:</strong> Ser el héroe número uno</p>
+
                 </div>
 
             </div>
+
         </section>
 
-        <section class="transformations" id="transformaciones">
+        <!-- PODERES -->
 
-            <h2 class="section-title">
-                TRANSFORMACIONES
-            </h2>
+        <section class="powers" id="poderes">
 
-            <div class="transform-box">
+            <h2 class="title">SUS <span>HABILIDADES</span></h2>
 
-                <div class="transformation">
-                    <h3>Super Saiyajin</h3>
+            <div class="power-grid">
+
+                <div class="power-card">
+
+                    <div class="power-icon">💥</div>
+
+                    <h3>Explosión</h3>
+
                     <p>
-                        Una transformación legendaria
-                        que aumenta enormemente
-                        el poder del guerrero.
+                        Su don le permite producir explosiones
+                        mediante el sudor de sus palmas.
                     </p>
+
                 </div>
 
-                <div class="transformation">
-                    <h3>Super Saiyajin Blue</h3>
+                <div class="power-card">
+
+                    <div class="power-icon">🔥</div>
+
+                    <h3>Gran movilidad</h3>
+
                     <p>
-                        Una evolución que combina
-                        el poder de un Super Saiyajin
-                        con el ki divino.
+                        Utiliza sus explosiones para desplazarse
+                        rápidamente por el campo de batalla.
                     </p>
+
                 </div>
 
-                <div class="transformation">
-                    <h3>Ultra Instinto</h3>
+                <div class="power-card">
+
+                    <div class="power-icon">⚡</div>
+
+                    <h3>Combate</h3>
+
                     <p>
-                        Una técnica extraordinaria
-                        que permite reaccionar
-                        sin pensar conscientemente.
+                        Combina velocidad, estrategia y potencia
+                        para enfrentarse a sus enemigos.
                     </p>
+
                 </div>
 
             </div>
+
+        </section>
+
+        <!-- ESTADISTICAS -->
+
+        <section class="stats" id="estadisticas">
+
+            <h2 class="title">DATOS DEL <span>GUERRERO</span></h2>
+
+            <div class="stat-grid">
+
+                <div class="stat">
+                    <h2>🔥</h2>
+                    <p>Explosiones</p>
+                </div>
+
+                <div class="stat">
+                    <h2>⚡</h2>
+                    <p>Velocidad</p>
+                </div>
+
+                <div class="stat">
+                    <h2>💪</h2>
+                    <p>Fuerza</p>
+                </div>
+
+                <div class="stat">
+                    <h2>🎯</h2>
+                    <p>Estrategia</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FRASE -->
+
+        <section class="quote">
+
+            <h2>¡PLUS ULTRA!</h2>
+
+            <p>
+                "¡Voy a superar a todos y seré el héroe número uno!"
+            </p>
+
         </section>
 
     </main>
 
     <footer>
-        <p>🐉 DRAGON BALL UNIVERSE | Página de fans</p>
-        <p>Creado con <span>HTML y CSS</span></p>
+
+        <p>
+            🔥 BAKUGO FAN PAGE |
+            Creado con <span>HTML y CSS</span>
+        </p>
+
+        <p>Proyecto personal de My Hero Academia</p>
+
     </footer>
 
 </body>
