@@ -1,12 +1,367 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mi pagina web</title>
+    <title>Dragon Ball Universe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101014;
+            color: white;
+        }
+
+        /* MENU */
+        header {
+            background: #17171d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff8c00;
+        }
+
+        .logo {
+            color: #ff9800;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        /* PORTADA */
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: 70px 10%;
+            background:
+                linear-gradient(90deg, #101014 15%, #101014cc 55%, transparent),
+                url("https://images.unsplash.com/photo-1535223289827-42f1e9919769")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            color: #ff9800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff8c00;
+            color: #111;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffbd39;
+            transform: scale(1.05);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            color: #ff9800;
+            margin-bottom: 45px;
+        }
+
+        /* PERSONAJES */
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1d1d25;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #ff9800;
+            box-shadow: 0 5px 25px #ff980055;
+        }
+
+        .card-image {
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 75px;
+            background: linear-gradient(135deg, #ff9800, #8a2100);
+        }
+
+        .card:nth-child(2) .card-image {
+            background: linear-gradient(135deg, #1749a5, #111);
+        }
+
+        .card:nth-child(3) .card-image {
+            background: linear-gradient(135deg, #7025a5, #111);
+        }
+
+        .card:nth-child(4) .card-image {
+            background: linear-gradient(135deg, #168e48, #111);
+        }
+
+        .card-info {
+            padding: 22px;
+        }
+
+        .card-info h3 {
+            color: #ff9800;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .card-info p {
+            color: #bbb;
+            line-height: 1.5;
+        }
+
+        /* TRANSFORMACIONES */
+        .transformations {
+            background: #191920;
+        }
+
+        .transform-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .transformation {
+            background: #252530;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            border-bottom: 4px solid #ff9800;
+        }
+
+        .transformation h3 {
+            color: #ff9800;
+            margin-bottom: 15px;
+        }
+
+        .transformation p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #09090c;
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        footer span {
+            color: #ff9800;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>welcome to my web page</h1>
-    <p>this is a simple </p>
+
+    <header>
+        <div class="logo">🐉 DRAGON BALL</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#personajes">Personajes</a>
+            <a href="#transformaciones">Poderes</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+
+                <h1>Dragon Ball Universe</h1>
+
+                <p>
+                    ¡Bienvenido al universo de Dragon Ball!
+                    Descubre a los guerreros más poderosos,
+                    sus increíbles transformaciones y las
+                    batallas que marcaron la historia.
+                </p>
+
+                <a href="#personajes" class="btn">
+                    EXPLORAR UNIVERSO
+                </a>
+
+            </div>
+        </section>
+
+        <section id="personajes">
+
+            <h2 class="section-title">GUERREROS Z</h2>
+
+            <div class="characters">
+
+                <div class="card">
+                    <div class="card-image">🔥</div>
+                    <div class="card-info">
+                        <h3>Goku</h3>
+                        <p>
+                            El legendario guerrero Saiyajin.
+                            Siempre busca superar sus límites
+                            y proteger a sus amigos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">⚡</div>
+                    <div class="card-info">
+                        <h3>Vegeta</h3>
+                        <p>
+                            El príncipe de los Saiyajin.
+                            Orgulloso, poderoso y decidido
+                            a convertirse en el más fuerte.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">💜</div>
+                    <div class="card-info">
+                        <h3>Gohan</h3>
+                        <p>
+                            El hijo de Goku. Posee un
+                            potencial extraordinario
+                            y un poder impresionante.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">💚</div>
+                    <div class="card-info">
+                        <h3>Piccolo</h3>
+                        <p>
+                            Un guerrero Namekiano,
+                            inteligente y estratégico,
+                            gran aliado de los Guerreros Z.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="transformations" id="transformaciones">
+
+            <h2 class="section-title">
+                TRANSFORMACIONES
+            </h2>
+
+            <div class="transform-box">
+
+                <div class="transformation">
+                    <h3>Super Saiyajin</h3>
+                    <p>
+                        Una transformación legendaria
+                        que aumenta enormemente
+                        el poder del guerrero.
+                    </p>
+                </div>
+
+                <div class="transformation">
+                    <h3>Super Saiyajin Blue</h3>
+                    <p>
+                        Una evolución que combina
+                        el poder de un Super Saiyajin
+                        con el ki divino.
+                    </p>
+                </div>
+
+                <div class="transformation">
+                    <h3>Ultra Instinto</h3>
+                    <p>
+                        Una técnica extraordinaria
+                        que permite reaccionar
+                        sin pensar conscientemente.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>🐉 DRAGON BALL UNIVERSE | Página de fans</p>
+        <p>Creado con <span>HTML y CSS</span></p>
+    </footer>
+
 </body>
 </html>
